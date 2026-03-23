@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đổi Mới 1986–2018 | Lịch Sử Đảng</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #c0392b;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --dark: #0d0d0d;
+    --dark2: #141414;
+    --dark3: #1c1c1c;
+    --text: #e8e0d0;
+    --muted: #8a7d6b;
+    --border: rgba(201,168,76,0.2);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-weight: 400;
+    font-size: 18px;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    padding: 4rem 2rem;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 40%, rgba(192,57,43,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 80% at 20% 80%, rgba(201,168,76,0.08) 0%, transparent 60%),
+      linear-gradient(180deg, #0d0d0d 0%, #111008 100%);
+  }
+
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridDrift 20s linear infinite;
+  }
+
+  @keyframes gridDrift {
+    from { transform: translateY(0); }
+    to { transform: translateY(60px); }
+  }
+
+  .hero-ornament {
+    position: absolute;
+    width: 500px; height: 500px;
+    border: 1px solid rgba(201,168,76,0.06);
+    border-radius: 50%;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation: pulse 4s ease-in-out infinite;
+  }
+  .hero-ornament:nth-child(3) { width: 700px; height: 700px; animation-delay: 1s; }
+  .hero-ornament:nth-child(4) { width: 900px; height: 900px; animation-delay: 2s; }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.4; transform: translate(-50%, -50%) scale(1); }
+    50% { opacity: 0.8; transform: translate(-50%, -50%) scale(1.02); }
+  }
+
+  .hero-content { position: relative; z-index: 2; max-width: 900px; }
+
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.9rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--border);
+    padding: 0.5rem 1.5rem;
+    margin-bottom: 2rem;
+    animation: fadeUp 1s ease forwards;
+    opacity: 0;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 900;
+    line-height: 1.05;
+    margin-bottom: 1rem;
+    animation: fadeUp 1s 0.2s ease forwards;
+    opacity: 0;
+  }
+
+  .hero-title .accent { color: var(--gold); font-style: italic; }
+  .hero-title .red { color: var(--red); }
+
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.3rem, 2.8vw, 1.8rem);
+    color: var(--muted);
+    font-style: italic;
+    margin-bottom: 3rem;
+    animation: fadeUp 1s 0.4s ease forwards;
+    opacity: 0;
+  }
+
+  .hero-years {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeUp 1s 0.6s ease forwards;
+    opacity: 0;
+  }
+
+  .year-badge {
+    background: rgba(201,168,76,0.08);
+    border: 1px solid var(--border);
+    padding: 0.7rem 1.6rem;
+    font-size: 1rem;
+    letter-spacing: 0.08em;
+    color: var(--gold-light);
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+  }
+  .year-badge:hover {
+    background: rgba(201,168,76,0.15);
+    border-color: var(--gold);
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center;
+    gap: 0.5rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    animation: bounce 2s infinite;
+    z-index: 2;
+  }
+  .scroll-line {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: drawLine 2s infinite;
+  }
+  @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(6px)} }
+  @keyframes drawLine { 0%{scaleY:0;transform-origin:top} 100%{scaleY:1} }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0; z-index: 100;
+    background: rgba(13,13,13,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 0.8rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .nav-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.95rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── SECTIONS ── */
+  .section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 6rem 2rem;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .section.visible { opacity: 1; transform: translateY(0); }
+
+  .section-divider {
+    border: none;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    margin: 0 2rem;
+    opacity: 0.3;
+  }
+
+  .part-label {
+    font-size: 0.85rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .part-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 4.5vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+  }
+  .section-title em { color: var(--gold); font-style: italic; }
+
+  .section-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    color: var(--muted);
+    font-style: italic;
+    margin-bottom: 3rem;
+  }
+
+  /* ── CRISIS BOX ── */
+  .crisis-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+
+  .crisis-card {
+    background: var(--dark3);
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+  .crisis-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--red);
+  }
+  .crisis-card:hover { transform: translateY(-4px); border-color: rgba(201,168,76,0.4); }
+
+  .crisis-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--red);
+    opacity: 0.3;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .crisis-label {
+    font-size: 0.9rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+
+  .crisis-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.3rem;
+  }
+
+  .crisis-desc { font-size: 1rem; color: var(--muted); line-height: 1.7; }
+
+  /* ── TIMELINE ── */
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+
+  .tl-item {
+    position: relative;
+    padding: 0 0 3rem 2.5rem;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .tl-item.visible { opacity: 1; transform: translateX(0); }
+
+  .tl-dot {
+    position: absolute;
+    left: -0.45rem; top: 0.4rem;
+    width: 0.9rem; height: 0.9rem;
+    background: var(--gold);
+    border: 2px solid var(--dark);
+    border-radius: 50%;
+  }
+
+  .tl-year {
+    font-size: 0.9rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.4rem;
+  }
+
+  .tl-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+  }
+
+  .tl-body { font-size: 1.05rem; color: var(--muted); line-height: 1.9; }
+
+  /* ── LESSONS ── */
+  .lessons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .lesson-card {
+    background: rgba(201,168,76,0.04);
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    text-align: center;
+    transition: all 0.3s;
+  }
+  .lesson-card:hover {
+    background: rgba(201,168,76,0.08);
+    border-color: var(--gold);
+    transform: translateY(-3px);
+  }
+
+  .lesson-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--gold);
+    opacity: 0.5;
+    margin-bottom: 0.8rem;
+  }
+
+  .lesson-text { font-size: 1rem; line-height: 1.7; }
+
+  /* ── IMAGE CARD ── */
+  .img-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin: 3rem 0;
+    align-items: center;
+  }
+  @media (max-width: 700px) { .img-section { grid-template-columns: 1fr; } }
+
+  .img-frame {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .img-frame img {
+    width: 100%; height: 260px;
+    object-fit: cover;
+    display: block;
+    filter: grayscale(30%) sepia(20%);
+    transition: filter 0.4s, transform 0.4s;
+  }
+  .img-frame:hover img { filter: grayscale(0%) sepia(0%); transform: scale(1.04); }
+  .img-caption {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+    padding: 1rem;
+    font-size: 0.9rem;
+    color: var(--gold-light);
+    letter-spacing: 0.05em;
+    font-style: italic;
+  }
+
+  /* ── QUOTE ── */
+  .blockquote {
+    border-left: 3px solid var(--gold);
+    margin: 2.5rem 0;
+    padding: 1.5rem 2rem;
+    background: rgba(201,168,76,0.04);
+  }
+  .blockquote p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem;
+    font-style: italic;
+    line-height: 1.8;
+    color: var(--text);
+  }
+
+  /* ── ACHIEVEMENTS ── */
+  .achieve-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .achieve-card {
+    background: var(--dark3);
+    border: 1px solid var(--border);
+    padding: 2rem 1.5rem;
+    text-align: center;
+    position: relative;
+    transition: all 0.3s;
+  }
+  .achieve-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(to right, var(--gold), var(--red));
+    transform: scaleX(0);
+    transition: transform 0.3s;
+  }
+  .achieve-card:hover::after { transform: scaleX(1); }
+  .achieve-card:hover { transform: translateY(-4px); }
+
+  .achieve-icon { font-size: 2.2rem; margin-bottom: 1rem; }
+  .achieve-title { font-size: 0.9rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.6rem; }
+  .achieve-text { font-size: 1rem; color: var(--muted); line-height: 1.7; }
+
+  /* ── DIPLOMATIC SHIFT (KEY SECTION) ── */
+  .shift-container {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 1.5rem;
+    align-items: center;
+    margin: 3rem 0;
+  }
+  @media (max-width: 700px) { .shift-container { grid-template-columns: 1fr; } }
+
+  .shift-box {
+    border: 1px solid var(--border);
+    padding: 2rem;
+    background: var(--dark3);
+  }
+  .shift-box.before { border-color: rgba(192,57,43,0.3); }
+  .shift-box.after { border-color: rgba(201,168,76,0.4); }
+
+  .shift-label {
+    font-size: 0.85rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .shift-box.before .shift-label { color: var(--red); }
+  .shift-box.after .shift-label { color: var(--gold); }
+
+  .shift-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    font-style: italic;
+    margin-bottom: 0.8rem;
+    line-height: 1.5;
+  }
+
+  .shift-desc { font-size: 1rem; color: var(--muted); line-height: 1.8; }
+
+  .shift-arrow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--gold);
+    font-size: 1.8rem;
+  }
+  .shift-arrow span { font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase; }
+
+  .meaning-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.2rem;
+    margin-top: 2rem;
+  }
+
+  .meaning-card {
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    background: rgba(201,168,76,0.03);
+    transition: all 0.3s;
+  }
+  .meaning-card:hover { background: rgba(201,168,76,0.07); border-color: var(--gold); }
+
+  .meaning-icon { font-size: 1.8rem; margin-bottom: 0.8rem; }
+  .meaning-title { font-size: 0.9rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.6rem; }
+  .meaning-body { font-size: 1rem; color: var(--muted); line-height: 1.8; }
+
+  /* ── STATS BAR ── */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin: 3rem 0;
+    overflow: hidden;
+  }
+
+  .stat-cell {
+    background: var(--dark2);
+    padding: 2rem 1.5rem;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+
+  .stat-label { font-size: 0.95rem; color: var(--muted); letter-spacing: 0.08em; }
+
+  /* ── CONCLUSION ── */
+  .conclusion {
+    background: linear-gradient(135deg, rgba(192,57,43,0.08), rgba(201,168,76,0.06));
+    border: 1px solid var(--border);
+    padding: 4rem 3rem;
+    text-align: center;
+    margin: 4rem 0;
+  }
+
+  .conclusion-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    font-weight: 900;
+    margin-bottom: 1.5rem;
+    color: var(--gold);
+  }
+
+  .conclusion-body { font-size: 1rem; line-height: 1.9; color: var(--text); max-width: 700px; margin: 0 auto 2rem; }
+
+  .check-list { list-style: none; text-align: left; display: inline-block; }
+  .check-list li { padding: 0.4rem 0; font-size: 0.9rem; color: var(--text); }
+  .check-list li::before { content: '✦ '; color: var(--gold); margin-right: 0.5rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 3rem 2rem;
+    text-align: center;
+    background: var(--dark2);
+  }
+
+  .footer-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-sub { font-size: 0.8rem; color: var(--muted); letter-spacing: 0.1em; }
+
+  /* ── AI ASSISTANT ── */
+  #assistant-btn {
+    position: fixed;
+    bottom: 2rem; right: 2rem;
+    width: 56px; height: 56px;
+    background: linear-gradient(135deg, var(--red), #8b0000);
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    z-index: 200;
+    box-shadow: 0 4px 24px rgba(192,57,43,0.4);
+    transition: transform 0.3s;
+  }
+  #assistant-btn:hover { transform: scale(1.1); }
+
+  #assistant-panel {
+    position: fixed;
+    bottom: 5.5rem; right: 2rem;
+    width: 360px;
+    background: var(--dark2);
+    border: 1px solid var(--border);
+    z-index: 200;
+    display: none;
+    flex-direction: column;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.7);
+  }
+  #assistant-panel.open { display: flex; }
+
+  .ap-header {
+    padding: 1rem 1.2rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(201,168,76,0.06);
+  }
+  .ap-title { font-size: 0.8rem; letter-spacing: 0.15em; color: var(--gold); text-transform: uppercase; }
+  .ap-close { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 1.2rem; }
+
+  .ap-messages {
+    height: 280px;
+    overflow-y: auto;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .ap-msg {
+    padding: 0.7rem 0.9rem;
+    border-radius: 2px;
+    font-size: 0.82rem;
+    line-height: 1.6;
+    max-width: 90%;
+  }
+  .ap-msg.bot { background: rgba(201,168,76,0.08); border-left: 2px solid var(--gold); align-self: flex-start; }
+  .ap-msg.user { background: rgba(192,57,43,0.12); border-right: 2px solid var(--red); align-self: flex-end; }
+  .ap-msg.loading { color: var(--muted); font-style: italic; }
+
+  .ap-input-row {
+    display: flex;
+    border-top: 1px solid var(--border);
+  }
+  .ap-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: 0.8rem 1rem;
+    color: var(--text);
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 0.82rem;
+    outline: none;
+  }
+  .ap-input::placeholder { color: var(--muted); }
+  .ap-send {
+    background: var(--red);
+    border: none;
+    color: white;
+    padding: 0 1.2rem;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: background 0.2s;
+  }
+  .ap-send:hover { background: #a93226; }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--dark); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); opacity: 0.4; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-ornament"></div>
+  <div class="hero-ornament"></div>
+  <div class="hero-ornament"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Lịch Sử Đảng Cộng Sản Việt Nam · Chương III</div>
+    <h1 class="hero-title">
+      Đảng Lãnh Đạo<br>
+      Công Cuộc <em>Đổi Mới</em><br>
+      <span class="red">1986 – 2018</span>
+    </h1>
+    <p class="hero-subtitle">Từ khủng hoảng đến hội nhập — hành trình ba thập kỷ chuyển mình</p>
+    <div class="hero-years">
+      <a href="#phase1" class="year-badge">Giai đoạn I · 1986–1996</a>
+      <a href="#phase2" class="year-badge">Giai đoạn II · 1996–2018</a>
+      <a href="#shift" class="year-badge">Chuyển hướng đối ngoại</a>
+      <a href="#conclusion" class="year-badge">Kết luận</a>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Cuộn xuống</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">Đổi Mới 1986–2018</div>
+  <ul class="nav-links">
+    <li><a href="#phase1">1986–1996</a></li>
+    <li><a href="#phase2">1996–2018</a></li>
+    <li><a href="#shift">Đối ngoại</a></li>
+    <li><a href="#conclusion">Kết luận</a></li>
+  </ul>
+</nav>
+
+<!-- ═══ PHASE 1 ═══ -->
+<section class="section" id="phase1">
+  <div class="part-label">Phần I</div>
+  <h2 class="section-title">Đổi Mới Toàn Diện<br><em>Thoát Khỏi Khủng Hoảng</em></h2>
+  <p class="section-sub">1986 – 1996</p>
+
+  <p style="font-size:0.95rem;line-height:1.9;color:var(--muted);margin-bottom:2.5rem;">
+    Trước Đại hội VI, Việt Nam đang đối mặt với khủng hoảng kinh tế - xã hội nghiêm trọng. Với tinh thần <strong style="color:var(--text)">"nhìn thẳng vào sự thật"</strong>, Đảng đã dũng cảm khởi xướng đường lối đổi mới toàn diện — một bước ngoặt lịch sử.
+  </p>
+
+  <!-- Crisis stats -->
+  <div class="crisis-grid">
+    <div class="crisis-card">
+      <div class="crisis-num">01</div>
+      <div class="crisis-label">Lạm phát</div>
+      <div class="crisis-value">774%</div>
+      <p class="crisis-desc">Lạm phát phi mã năm 1986, từ ~300% năm 1985. Đời sống nhân dân vô cùng khó khăn.</p>
+    </div>
+    <div class="crisis-card">
+      <div class="crisis-num">02</div>
+      <div class="crisis-label">Sau đổi mới</div>
+      <div class="crisis-value">12,7%</div>
+      <p class="crisis-desc">Lạm phát được kiềm chế xuống 12,7% vào năm 1995 — giảm hơn 60 lần.</p>
+    </div>
+    <div class="crisis-card">
+      <div class="crisis-num">03</div>
+      <div class="crisis-label">Tăng trưởng GDP</div>
+      <div class="crisis-value">8,2%</div>
+      <p class="crisis-desc">Bình quân mỗi năm giai đoạn 1991–1995, kinh tế tăng trưởng mạnh mẽ.</p>
+    </div>
+    <div class="crisis-card">
+      <div class="crisis-num">04</div>
+      <div class="crisis-label">Luật đầu tư NN</div>
+      <div class="crisis-value">1987</div>
+      <p class="crisis-desc">Lần đầu tiên ban hành Luật Đầu tư nước ngoài, mở cửa thu hút nguồn lực bên ngoài.</p>
+    </div>
+  </div>
+
+  <!-- Images -->
+  <div class="img-section">
+    <div class="img-frame">
+      <img src="https://file3.qdnd.vn/data/images/0/2025/01/29/upload_2176/dhvi.jpg?dpi=150&quality=100&w=870" alt="Đổi mới 1986" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Flag_of_Vietnam.svg/320px-Flag_of_Vietnam.svg.png'">
+      <div class="img-caption">Đại hội VI (12/1986) — Khởi xướng công cuộc đổi mới toàn diện</div>
+    </div>
+    <div style="padding:1rem;">
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.4rem;margin-bottom:1.2rem;">Đại hội VI (12/1986)<br><em style="color:var(--gold);font-size:1.1rem;">Bốn bài học lớn</em></h3>
+      <div class="lessons-grid" style="grid-template-columns:1fr 1fr;gap:0.8rem;">
+        <div class="lesson-card">
+          <div class="lesson-num">01</div>
+          <p class="lesson-text">Lấy dân làm gốc</p>
+        </div>
+        <div class="lesson-card">
+          <div class="lesson-num">02</div>
+          <p class="lesson-text">Tôn trọng quy luật khách quan</p>
+        </div>
+        <div class="lesson-card">
+          <div class="lesson-num">03</div>
+          <p class="lesson-text">Kết hợp sức mạnh dân tộc và thời đại</p>
+        </div>
+        <div class="lesson-card">
+          <div class="lesson-num">04</div>
+          <p class="lesson-text">Xây dựng Đảng ngang tầm nhiệm vụ</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Timeline 1986-1996 -->
+  <div class="timeline" style="margin-top:3rem;">
+    <div class="tl-item" style="transition-delay:0.1s">
+      <div class="tl-dot"></div>
+      <div class="tl-year">Tháng 12/1986</div>
+      <div class="tl-title">Đại hội VI — Khởi xướng Đổi Mới</div>
+      <p class="tl-body">Chuyển sang nền kinh tế nhiều thành phần; xóa bỏ cơ chế tập trung quan liêu bao cấp; thực hiện ba chương trình kinh tế lớn: lương thực, hàng tiêu dùng, hàng xuất khẩu.</p>
+    </div>
+    <div class="tl-item" style="transition-delay:0.2s">
+      <div class="tl-dot"></div>
+      <div class="tl-year">Tháng 4/1988</div>
+      <div class="tl-title">Nghị quyết 10 — "Khoán 10" đột phá nông nghiệp</div>
+      <p class="tl-body">Công nhận hộ nông dân là đơn vị kinh tế tự chủ; giao khoán sản phẩm đến hộ. Từ nước thiếu đói, Việt Nam trở thành một trong những nước xuất khẩu gạo hàng đầu thế giới.</p>
+    </div>
+    <div class="tl-item" style="transition-delay:0.3s">
+      <div class="tl-dot"></div>
+      <div class="tl-year">Tháng 6/1991</div>
+      <div class="tl-title">Đại hội VII — Cương lĩnh xây dựng đất nước</div>
+      <p class="tl-body">Thông qua Cương lĩnh 1991; xác định 6 đặc trưng cơ bản của mô hình xã hội chủ nghĩa; đề ra chiến lược ổn định và phát triển đến năm 2000.</p>
+    </div>
+    <div class="tl-item" style="transition-delay:0.4s">
+      <div class="tl-dot"></div>
+      <div class="tl-year">1991 & 1995</div>
+      <div class="tl-title">Bình thường hóa ngoại giao — Gia nhập ASEAN</div>
+      <p class="tl-body">Bình thường hóa quan hệ với Trung Quốc (1991) và Mỹ (1995). Gia nhập ASEAN (1995) — mở ra không gian hợp tác rộng lớn hơn.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ═══ PHASE 2 ═══ -->
+<section class="section" id="phase2">
+  <div class="part-label">Phần II</div>
+  <h2 class="section-title">Công Nghiệp Hóa<br><em>Hội Nhập Quốc Tế</em></h2>
+  <p class="section-sub">1996 – 2018</p>
+
+  <p style="font-size:0.95rem;line-height:1.9;color:var(--muted);margin-bottom:2.5rem;">
+    Trên nền tảng thoát khủng hoảng, Việt Nam chuyển sang giai đoạn đẩy mạnh công nghiệp hóa, hiện đại hóa — từng bước hội nhập sâu rộng vào kinh tế thế giới qua chuỗi các Đại hội VIII đến XII.
+  </p>
+
+  <!-- Stats row -->
+  <div class="stats-row">
+    <div class="stat-cell">
+      <span class="stat-num">7%</span>
+      <span class="stat-label">Tăng trưởng GDP bình quân 2006–2010</span>
+    </div>
+    <div class="stat-cell">
+      <span class="stat-num">2007</span>
+      <span class="stat-label">Gia nhập WTO — thành viên thứ 150</span>
+    </div>
+    <div class="stat-cell">
+      <span class="stat-num">30+</span>
+      <span class="stat-label">Năm đổi mới tính đến 2016</span>
+    </div>
+    <div class="stat-cell">
+      <span class="stat-num">2020</span>
+      <span class="stat-label">Mục tiêu nước công nghiệp hiện đại</span>
+    </div>
+  </div>
+
+  <!-- Timeline 1996-2018 -->
+  <div class="timeline">
+    <div class="tl-item" style="transition-delay:0.1s">
+      <div class="tl-dot"></div>
+      <div class="tl-year">Tháng 6/1996</div>
+      <div class="tl-title">Đại hội VIII — Thời kỳ mới: Công nghiệp hóa, hiện đại hóa</div>
+      <p class="tl-body">Phấn đấu đến năm 2020 đưa Việt Nam cơ bản trở thành nước công nghiệp theo hướng hiện đại. Xây dựng nền kinh tế hàng hóa nhiều thành phần theo cơ chế thị trường có sự quản lý của Nhà nước.</p>
+    </div>
+    <div class="tl-item" style="transition-delay:0.2s">
+      <div class="tl-dot"></div>
+      <div class="tl-year">Tháng 4/2001</div>
+      <div class="tl-title">Đại hội IX — Kinh tế thị trường định hướng XHCN</div>
+      <p class="tl-body">Xác định rõ kinh tế thị trường định hướng xã hội chủ nghĩa là mô hình tổng quát. Đặc biệt: chuyển quan điểm đối ngoại từ "muốn là bạn" sang "sẵn sàng là bạn, là đối tác tin cậy".</p>
+    </div>
+    <div class="tl-item" style="transition-delay:0.3s">
+      <div class="tl-dot"></div>
+      <div class="tl-year">Tháng 4/2006</div>
+      <div class="tl-title">Đại hội X — Đột phá nhận thức</div>
+      <p class="tl-body">Cho phép đảng viên làm kinh tế tư nhân; xác định 8 đặc trưng XHCN với đặc trưng bao quát nhất là "Dân giàu, nước mạnh, dân chủ, công bằng, văn minh". Năm 2007: gia nhập WTO.</p>
+    </div>
+    <div class="tl-item" style="transition-delay:0.4s">
+      <div class="tl-dot"></div>
+      <div class="tl-year">Tháng 1/2011</div>
+      <div class="tl-title">Đại hội XI — Cương lĩnh 2011 & Ba đột phá chiến lược</div>
+      <p class="tl-body">Hoàn thiện thể chế kinh tế; phát triển nguồn nhân lực chất lượng cao; xây dựng hạ tầng đồng bộ. Chuyển từ "hội nhập kinh tế" sang "hội nhập quốc tế" toàn diện.</p>
+    </div>
+    <div class="tl-item" style="transition-delay:0.5s">
+      <div class="tl-dot"></div>
+      <div class="tl-year">Tháng 1/2016</div>
+      <div class="tl-title">Đại hội XII — 30 năm đổi mới, nhìn lại và tiến lên</div>
+      <p class="tl-body">"Việt Nam chưa bao giờ có được cơ đồ, tiềm lực, vị thế và uy tín quốc tế như ngày nay." Nhấn mạnh xây dựng, chỉnh đốn Đảng; chống suy thoái tư tưởng chính trị và "tự diễn biến".</p>
+    </div>
+  </div>
+
+  <!-- Achievements -->
+  <h3 style="font-family:'Playfair Display',serif;font-size:1.5rem;margin:3rem 0 1rem;color:var(--gold);">Thành tựu vượt bậc sau 30 năm đổi mới</h3>
+  <div class="achieve-grid">
+    <div class="achieve-card">
+      <div class="achieve-icon">🌾</div>
+      <div class="achieve-title">Nông nghiệp</div>
+      <p class="achieve-text">Từ nước thiếu đói trở thành một trong những nước xuất khẩu gạo hàng đầu thế giới.</p>
+    </div>
+    <div class="achieve-card">
+      <div class="achieve-icon">🏭</div>
+      <div class="achieve-title">Kinh tế</div>
+      <p class="achieve-text">Thoát khỏi tình trạng kém phát triển, trở thành nước có thu nhập trung bình. Cơ cấu kinh tế chuyển dịch tích cực.</p>
+    </div>
+    <div class="achieve-card">
+      <div class="achieve-icon">🌏</div>
+      <div class="achieve-title">Hội nhập</div>
+      <p class="achieve-text">Gia nhập WTO, ký nhiều FTA, tham gia sâu vào các diễn đàn khu vực và toàn cầu.</p>
+    </div>
+    <div class="achieve-card">
+      <div class="achieve-icon">🕊️</div>
+      <div class="achieve-title">Ngoại giao</div>
+      <p class="achieve-text">Bình thường hóa với Trung Quốc, Mỹ; gia nhập ASEAN; vị thế quốc tế ngày càng cao.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ═══ KEY SECTION: DIPLOMATIC SHIFT ═══ -->
+<section class="section" id="shift">
+  <div class="part-label">Phần III — Trọng tâm</div>
+  <h2 class="section-title">Chuyển Hướng<br><em>Đối Ngoại Đại Hội IX</em></h2>
+  <p class="section-sub">Từ "Muốn là bạn" → "Sẵn sàng là bạn, là đối tác tin cậy"</p>
+
+  <p style="font-size:0.95rem;line-height:1.9;color:var(--muted);margin-bottom:2.5rem;">
+    Đây là chuyển biến mang tính bước ngoặt trong tư duy đối ngoại của Đảng — không chỉ là thay đổi câu chữ, mà là sự điều chỉnh chiến lược phản ánh tầm nhìn mới về vị thế Việt Nam trong cộng đồng quốc tế.
+  </p>
+
+  <!-- Shift comparison -->
+  <div class="shift-container">
+    <div class="shift-box before">
+      <div class="shift-label">Đại hội VII · 1991</div>
+      <div class="shift-quote">"Muốn là bạn với tất cả các nước"</div>
+      <p class="shift-desc">Tính chất <strong>bị động</strong> — thể hiện mong muốn nhưng chưa chủ động. Phù hợp với bối cảnh Việt Nam vừa thoát khỏi cô lập, đang tìm kiếm chỗ đứng trên trường quốc tế.</p>
+    </div>
+    <div class="shift-arrow">
+      <span>→</span>
+      <span>Đổi mới<br>tư duy</span>
+    </div>
+    <div class="shift-box after">
+      <div class="shift-label">Đại hội IX · 2001</div>
+      <div class="shift-quote">"Sẵn sàng là bạn, là đối tác tin cậy của các nước"</div>
+      <p class="shift-desc">Tính chất <strong>chủ động</strong> — khẳng định năng lực, vị thế và sự tự tin. Không phân biệt chế độ chính trị, mở rộng hợp tác với mọi quốc gia vì lợi ích chung.</p>
+    </div>
+  </div>
+
+  <div class="blockquote">
+    <p>"Việt Nam sẵn sàng là bạn, là đối tác tin cậy của các nước trong cộng đồng quốc tế, phấn đấu vì hòa bình, độc lập và phát triển."</p>
+  </div>
+
+  <!-- Meanings -->
+  <h3 style="font-family:'Playfair Display',serif;font-size:1.4rem;margin-bottom:0.5rem;">Ý nghĩa của sự chuyển biến</h3>
+  <p style="font-size:0.85rem;color:var(--muted);margin-bottom:1.5rem;">Bốn chiều kích quan trọng cần phân tích</p>
+
+  <div class="meaning-grid">
+    <div class="meaning-card">
+      <div class="meaning-icon">🔓</div>
+      <div class="meaning-title">Phá vỡ rào cản ý thức hệ</div>
+      <p class="meaning-body">Không còn giới hạn quan hệ bởi chế độ chính trị. Mở đường hợp tác với các nước tư bản lớn — Mỹ, EU, Nhật Bản — trên cơ sở tôn trọng lẫn nhau.</p>
+    </div>
+    <div class="meaning-card">
+      <div class="meaning-icon">💰</div>
+      <div class="meaning-title">Mở rộng không gian kinh tế</div>
+      <p class="meaning-body">Tạo điều kiện thu hút FDI, mở rộng thị trường xuất khẩu, tham gia chuỗi cung ứng toàn cầu, tiến tới gia nhập WTO năm 2007.</p>
+    </div>
+    <div class="meaning-card">
+      <div class="meaning-icon">🏛️</div>
+      <div class="meaning-title">Khẳng định vị thế chủ thể</div>
+      <p class="meaning-body">Từ "muốn" (thụ động, cầu thị) sang "sẵn sàng" (chủ động, tự tin). Việt Nam không còn ở thế bị cô lập mà tự định vị là đối tác bình đẳng.</p>
+    </div>
+    <div class="meaning-card">
+      <div class="meaning-icon">🌐</div>
+      <div class="meaning-title">Phù hợp xu thế toàn cầu hóa</div>
+      <p class="meaning-body">Sau Chiến tranh Lạnh, thế giới chuyển sang đa cực, đa trung tâm. Việt Nam nắm bắt thời cơ, chủ động hội nhập thay vì co cụm.</p>
+    </div>
+  </div>
+
+  <!-- Images about diplomacy -->
+  <div class="img-section" style="margin-top:3rem;">
+    <div class="img-frame">
+      <img src="https://ttdn.vn/Uploads/Images/2023/7/28/5/7523-.jpg" onerror="this.src='https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=600&q=80'">
+      <div class="img-caption">Việt Nam gia nhập ASEAN · 1995</div>
+    </div>
+    <div class="img-frame">
+      <img src="https://i1-kinhdoanh.vnecdn.net/2007/01/11/wto-ngx1-1366999404.jpg?w=500&h=0&q=100&dpr=1&fit=crop&s=cSLY7E0EZG0YDbtx710PNQ" alt="WTO Vietnam 2007">
+      <div class="img-caption">Việt Nam — Thành viên thứ 150 của WTO · 2007</div>
+    </div>
+  </div>
+
+  <!-- Significance summary -->
+  <div style="background:rgba(201,168,76,0.05);border:1px solid var(--border);padding:2rem;margin-top:2rem;">
+    <h4 style="font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--gold);margin-bottom:1rem;">Tóm lại — Ý nghĩa cốt lõi</h4>
+    <p style="font-size:0.9rem;line-height:1.9;color:var(--muted);">
+      Sự thay đổi từ <strong style="color:var(--text)">"muốn là bạn"</strong> sang <strong style="color:var(--gold)">"sẵn sàng là bạn, là đối tác tin cậy"</strong> phản ánh bước trưởng thành trong tư duy chiến lược của Đảng: từ tư thế phòng thủ, cầu thị sang tư thế tự tin, chủ động. Đây không đơn thuần là thay đổi ngôn từ, mà là sự điều chỉnh chiến lược mang tầm nhìn dài hạn — đặt nền móng cho Việt Nam hội nhập sâu rộng, ký hàng chục hiệp định thương mại tự do (FTA), và trở thành quốc gia có vai trò ngày càng quan trọng trong cộng đồng quốc tế trong những thập kỷ tiếp theo.
+    </p>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ═══ CONCLUSION ═══ -->
+<section class="section" id="conclusion">
+  <div class="part-label">Phần IV</div>
+  <h2 class="section-title">Đánh Giá <em>Tổng Quát</em></h2>
+  <p class="section-sub">Hạn chế và thách thức còn lại</p>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-bottom:3rem;">
+    <div style="border:1px solid rgba(201,168,76,0.3);padding:2rem;">
+      <h4 style="color:var(--gold);font-size:0.75rem;letter-spacing:0.2em;text-transform:uppercase;margin-bottom:1.2rem;">✦ Thành tựu nổi bật</h4>
+      <ul class="check-list">
+        <li>Thoát tình trạng kém phát triển, thu nhập trung bình</li>
+        <li>Tăng trưởng nhanh, cơ cấu kinh tế chuyển dịch</li>
+        <li>Ổn định chính trị - xã hội</li>
+        <li>Vị thế quốc tế ngày càng cao</li>
+        <li>Đời sống nhân dân cải thiện rõ rệt</li>
+      </ul>
+    </div>
+    <div style="border:1px solid rgba(192,57,43,0.3);padding:2rem;">
+      <h4 style="color:var(--red);font-size:0.75rem;letter-spacing:0.2em;text-transform:uppercase;margin-bottom:1.2rem;">⚠ Hạn chế cần vượt qua</h4>
+      <ul style="list-style:none;">
+        <li style="padding:0.4rem 0;font-size:0.85rem;color:var(--muted);">⚠ Tăng trưởng chưa thực sự bền vững</li>
+        <li style="padding:0.4rem 0;font-size:0.85rem;color:var(--muted);">⚠ Ô nhiễm môi trường, bất bình đẳng</li>
+        <li style="padding:0.4rem 0;font-size:0.85rem;color:var(--muted);">⚠ Tham nhũng, lãng phí vẫn nghiêm trọng</li>
+        <li style="padding:0.4rem 0;font-size:0.85rem;color:var(--muted);">⚠ Suy thoái đạo đức trong bộ phận cán bộ</li>
+        <li style="padding:0.4rem 0;font-size:0.85rem;color:var(--muted);">⚠ "Tự diễn biến", "tự chuyển hóa"</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="conclusion">
+    <h3 class="conclusion-title">Nhìn lại hành trình 1986 – 2018</h3>
+    <p class="conclusion-body">
+      Từ một đất nước chìm trong khủng hoảng với lạm phát 774%, Việt Nam đã vươn lên trở thành quốc gia năng động, hội nhập sâu rộng vào kinh tế thế giới. Đây là thành quả của đường lối đổi mới đúng đắn, sáng tạo và tinh thần "nhìn thẳng vào sự thật" của Đảng Cộng sản Việt Nam.
+    </p>
+    <div class="blockquote" style="text-align:left;max-width:600px;margin:0 auto;">
+      <p>"Việt Nam chưa bao giờ có được cơ đồ, tiềm lực, vị thế và uy tín quốc tế như ngày nay."</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-title">Lịch Sử Đảng Cộng Sản Việt Nam</div>
+  <p style="font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--muted);margin:0.5rem 0;">Đảng lãnh đạo cả nước quá độ lên chủ nghĩa xã hội và tiến hành công cuộc đổi mới (1975–2018)</p>
+  <p class="footer-sub" style="margin-top:1rem;">Bài thuyết trình nhóm · Chương III · Phần II</p>
+</footer>
+
+<!-- AI ASSISTANT -->
+<button id="assistant-btn" onclick="toggleAssistant()">🤖</button>
+<div id="assistant-panel">
+  <div class="ap-header">
+    <span class="ap-title">Trợ lý thuyết trình</span>
+    <button class="ap-close" onclick="toggleAssistant()">✕</button>
+  </div>
+  <div class="ap-messages" id="ap-messages">
+    <div class="ap-msg bot">Xin chào! Mình là trợ lý thuyết trình. Bạn có thể hỏi về nội dung bài Đổi Mới 1986–2018, đặc biệt phần chuyển hướng đối ngoại Đại hội IX. 💬</div>
+  </div>
+  <div class="ap-input-row">
+    <input class="ap-input" id="ap-input" placeholder="Hỏi về nội dung bài..." onkeydown="if(event.key==='Enter')sendMsg()">
+    <button class="ap-send" onclick="sendMsg()">Gửi</button>
+  </div>
+</div>
+
+<script>
+// Intersection observer for scroll animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      if (e.target.classList.contains('tl-item')) {
+        e.target.classList.add('visible');
+      }
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.section, .tl-item').forEach(el => observer.observe(el));
+
+// Assistant
+function toggleAssistant() {
+  document.getElementById('assistant-panel').classList.toggle('open');
+}
+
+let chatHistory = [];
+
+async function sendMsg() {
+  const input = document.getElementById('ap-input');
+  const msg = input.value.trim();
+  if (!msg) return;
+  input.value = '';
+
+  const msgs = document.getElementById('ap-messages');
+  msgs.innerHTML += `<div class="ap-msg user">${msg}</div>`;
+  const loading = document.createElement('div');
+  loading.className = 'ap-msg bot loading';
+  loading.textContent = 'Đang suy nghĩ...';
+  msgs.appendChild(loading);
+  msgs.scrollTop = msgs.scrollHeight;
+
+  chatHistory.push({ role: 'user', content: msg });
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: `Bạn là trợ lý thuyết trình cho bài về "Đổi Mới 1986–2018" của Đảng Cộng sản Việt Nam. Trả lời ngắn gọn, súc tích bằng tiếng Việt. Tập trung vào: (1) Giai đoạn 1986-1996: khủng hoảng, Đại hội VI, Khoán 10, thành tựu; (2) Giai đoạn 1996-2018: các Đại hội VIII-XII, công nghiệp hóa, hội nhập; (3) Chuyển hướng đối ngoại Đại hội IX: từ "muốn là bạn" sang "sẵn sàng là bạn, đối tác tin cậy" và ý nghĩa của nó.`,
+        messages: chatHistory
+      })
+    });
+    const data = await res.json();
+    const reply = data.content?.[0]?.text || 'Xin lỗi, có lỗi xảy ra.';
+    chatHistory.push({ role: 'assistant', content: reply });
+    loading.classList.remove('loading');
+    loading.textContent = reply;
+  } catch {
+    loading.textContent = 'Lỗi kết nối. Vui lòng thử lại.';
+  }
+  msgs.scrollTop = msgs.scrollHeight;
+}
+</script>
+</body>
+</html>
