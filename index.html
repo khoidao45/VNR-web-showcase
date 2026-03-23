@@ -1116,26 +1116,31 @@ async function sendMsg() {
   chatHistory.push({ role: 'user', content: msg });
 
   try {
-    const res = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        model: 'claude-sonnet-4-20250514',
-        max_tokens: 1000,
-        system: `Bạn là trợ lý thuyết trình cho bài về "Đổi Mới 1986–2018" của Đảng Cộng sản Việt Nam. Trả lời ngắn gọn, súc tích bằng tiếng Việt. Tập trung vào: (1) Giai đoạn 1986-1996: khủng hoảng, Đại hội VI, Khoán 10, thành tựu; (2) Giai đoạn 1996-2018: các Đại hội VIII-XII, công nghiệp hóa, hội nhập; (3) Chuyển hướng đối ngoại Đại hội IX: từ "muốn là bạn" sang "sẵn sàng là bạn, đối tác tin cậy" và ý nghĩa của nó.`,
-        messages: chatHistory
-      })
-    });
-    const data = await res.json();
-    const reply = data.content?.[0]?.text || 'Xin lỗi, có lỗi xảy ra.';
-    chatHistory.push({ role: 'assistant', content: reply });
-    loading.classList.remove('loading');
-    loading.textContent = reply;
-  } catch {
-    loading.textContent = 'Lỗi kết nối. Vui lòng thử lại.';
-  }
-  msgs.scrollTop = msgs.scrollHeight;
+  const res = await fetch('/api/chat', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      messages: chatHistory
+    })
+  });
+
+  const data = await res.json();
+const reply =
+  data.reply ||
+  data.content?.[0]?.text ||
+  'Xin lỗi, có lỗi xảy ra.';
+
+  chatHistory.push({ role: 'assistant', content: reply });
+
+  loading.classList.remove('loading');
+  loading.textContent = reply;
+
+} catch (err) {
+  loading.textContent = 'Lỗi kết nối. Vui lòng thử lại.';
 }
+msgs.scrollTop = msgs.scrollHeight;
+}
+
 </script>
 </body>
 </html>
